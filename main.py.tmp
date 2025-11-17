@@ -1,0 +1,39 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import webview
+
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+import data_store
+from api import MentorCompetitionAPI
+from ui_template import APP_HTML
+
+
+def create_api() -> MentorCompetitionAPI:
+    data_store.init_database(seed=True)
+    return MentorCompetitionAPI()
+
+
+def main() -> None:
+    api = create_api()
+    webview.create_window(
+        "临沂大学十佳辅导员评优大赛",
+        html=APP_HTML,
+        width=1200,
+        height=820,
+        resizable=True,
+        js_api=api,
+    )
+    try:
+        webview.start(debug=True, gui="edgechromium")
+    except ValueError:
+        webview.start(debug=True)
+
+
+if __name__ == "__main__":
+    main()

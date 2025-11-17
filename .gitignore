@@ -1,0 +1,20 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+
+# Virtual environments
+.venv/
+
+# Databases and local state
+*.db
+state.json
+
+# IDE / tooling
+.vscode/
+
+# Frontend build output
+frontend/node_modules/
+frontend_dist/
+frontend/.vite/
